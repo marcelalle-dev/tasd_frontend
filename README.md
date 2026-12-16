@@ -8,7 +8,8 @@ qui fait foi pour les routes, les champs, les rôles et les codes d'erreur.
 
 ## Lancer le projet
 
-Prérequis : Node.js 20+ et la passerelle de l'API démarrée (backend, hors de ce dépôt).
+Prérequis : Node.js 24.13.0 (voir `.nvmrc`) et la passerelle de l'API démarrée
+(backend, hors de ce dépôt).
 
 ```bash
 npm install
@@ -77,3 +78,17 @@ src/
 - `npm run dev` : serveur de développement
 - `npm run build` : vérifie (TypeScript) et compile pour la production
 - `npm run lint` : signale les erreurs courantes dans le code
+
+## Construire l'image Docker
+
+Le proxy `/api/v1/*` est configuré au moment du build par
+`TASKD_API_ORIGIN`. Dans le réseau Compose du backend, la passerelle est
+normalement joignable à `http://gateway:8080` :
+
+```bash
+docker build --build-arg TASKD_API_ORIGIN=http://gateway:8080 -t tasd-frontend:local .
+```
+
+Cette commande construit l'image sans démarrer le site. La CI vérifie le lint,
+le build Next.js et la construction de l'image ; elle ne déploie rien sur le
+serveur.

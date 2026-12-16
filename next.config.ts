@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
 const apiOrigin = (process.env.TASKD_API_ORIGIN ?? "").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+
   // Dit à Next que la racine du projet est CE dossier.
   turbopack: {
     root: process.cwd(),
